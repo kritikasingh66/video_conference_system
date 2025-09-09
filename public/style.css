@@ -1,0 +1,43 @@
+/* style.css - basic layout */
+body {
+  font-family: Arial, sans-serif;
+  background: #f6f7fb;
+  margin: 0;
+}
+header {
+  padding: 12px;
+  background: white;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+#videos {
+  padding: 16px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+video {
+  background: black;
+  width: 320px;
+  height: 240px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+#remotes video {
+  width: 320px;
+  height: 240px;
+}
+footer {
+  padding: 12px;
+  background: white;
+  display: flex;
+  gap: 8px;
+  box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.03);
+}
+#status {
+  color: #666;
+  font-size: 0.9rem;
+}

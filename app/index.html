@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Simple Video Conference</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      body {
+        font-family: system-ui, Arial;
+        background: #f3f6fb;
+        margin: 0;
+        padding: 12px;
+      }
+      #controls {
+        margin-bottom: 12px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      #videos {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      video {
+        width: 300px;
+        height: 200px;
+        background: black;
+        border-radius: 8px;
+        object-fit: cover;
+      }
+      #localVideo {
+        border: 3px solid #1abc9c;
+      }
+      input[type="text"] {
+        padding: 8px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+      }
+      button {
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        background: #2c3e50;
+        color: white;
+      }
+      #status {
+        margin-top: 10px;
+        font-size: 14px;
+        color: #555;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Simple WebRTC Video Conference for a ICU Patient</h2>
+
+    <div id="controls">
+      <input
+        id="roomInput"
+        placeholder="Room ID (e.g., demo-room)"
+        value="demo-room"
+      />
+      <button id="joinBtn">Join Room</button>
+      <button id="leaveBtn" disabled>Leave</button>
+      <button id="toggleCam" disabled>Turn Camera Off</button>
+      <button id="toggleMic" disabled>Mute</button>
+    </div>
+
+    <div id="videos">
+      <video id="localVideo" autoplay playsinline muted></video>
+      <div id="remotes"></div>
+    </div>
+
+    <p id="status">Not connected</p>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+  </body>
+</html>
